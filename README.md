@@ -47,3 +47,22 @@ brew install tmux
 ```sh
 cp tmux/.tmux.conf ~/
 ```
+
+## 3. Ghostty
+
+### 安裝
+
+```sh
+brew install --cask ghostty
+```
+
+或從 [官網](https://ghostty.org/download) 下載 `.dmg`，拖曳到「應用程式」資料夾。
+
+### 套用本 repo 的設定（選用）
+
+```sh
+mkdir -p ~/.config/ghostty
+cp ghostty/config ~/.config/ghostty/
+```
+
+重開 Ghostty（或按 `cmd+shift+,` 重新載入設定）即可生效。
