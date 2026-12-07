@@ -71,3 +71,5 @@ cp ghostty/config ~/.config/ghostty/
 ```
 
 重開 Ghostty（或按 `cmd+shift+,` 重新載入設定）即可生效。
+
+test
