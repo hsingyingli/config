@@ -1,4 +1,7 @@
-fish_config theme choose "Dracula Official"
+# 主題由 dracula/fish 外掛提供，尚未執行 `fisher update` 時略過
+if status is-interactive
+    fish_config theme choose "Dracula Official" 2>/dev/null
+end
 
 function code
     open -a "Visual Studio Code.app" $argv
@@ -56,7 +59,10 @@ alias la "ls -A"
 alias ll "ls -l"
 alias lla "ll -A"
 alias g git
-command -qv nvim && alias vim nvim
+if command -qv nvim
+    alias vim nvim
+    alias vi nvim
+end
 
 set -gx EDITOR nvim
 
@@ -71,14 +77,14 @@ set -gx GPG_TTY (tty)
 set -gx PATH node_modules/.bin $PATH
 
 # Python 
-set -gx PATH /Users/aaron/miniforge3/bin $PATH
+test -d $HOME/miniforge3/bin; and set -gx PATH $HOME/miniforge3/bin $PATH
 
 # Go
 set -g GOPATH ~/go
 set -gx PATH $GOPATH/bin $PATH
 
 # RVM 
-set -gx PATH $PATH:$HOME/.rvm/bin $PATH
+test -d $HOME/.rvm/bin; and set -gx PATH $PATH $HOME/.rvm/bin
 
 # NVM
 # function __check_rvm --on-variable PWD --description 'Do nvm stuff'
@@ -121,15 +127,13 @@ end
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init.fish 2>/dev/null || :
 
-alias vim="nvim"
-alias vi="nvim"
+# SDKMAN：由 sdkman-for-fish 外掛（conf.d/sdk.fish）載入，路徑設定在 conf.d/config_sdk.fish
 
-bass source "/Users/aaron/.sdkman/bin/sdkman-init.sh" --no-reload
+# Google Cloud SDK
+if test -f $HOME/Desktop/google-cloud-sdk/path.fish.inc
+    source $HOME/Desktop/google-cloud-sdk/path.fish.inc
+end
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/aaron/Desktop/google-cloud-sdk/path.fish.inc' ]; . '/Users/aaron/Desktop/google-cloud-sdk/path.fish.inc'; end
-
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/aaron/.lmstudio/bin
-# End of LM Studio CLI section
+# LM Studio CLI (lms)
+test -d $HOME/.lmstudio/bin; and set -gx PATH $PATH $HOME/.lmstudio/bin
 

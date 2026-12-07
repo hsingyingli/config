@@ -31,8 +31,13 @@ echo $SHELL
 ```sh
 mkdir -p ~/.config
 cp -R fish ~/.config/
-fish -c "fisher update"
+
+# 安裝 fisher，再依 fish_plugins 安裝所有外掛（z、bass、nvm.fish、dracula、sdkman-for-fish）
+fish -c "curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update"
 ```
+
+外掛檔案與 `fish_variables` 不放在 repo 中（見 `.gitignore`），一律由 fisher 與 fish 自行產生。
+只屬於某台電腦的設定請放在 `~/.config/fish/config-local.fish`，`config.fish` 會自動載入它，且不會被提交。
 
 ## 2. tmux
 

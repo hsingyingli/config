@@ -1,0 +1,23 @@
+# fish：自動產生的狀態檔與備份
+fish/fish_variables
+fish/*.backup
+fish/*.before-fix
+fish/config-local.fish
+
+# fish：由 fisher 依 fish_plugins 安裝的檔案（用 `fisher update` 重裝）
+fish/functions/fisher.fish
+fish/completions/fisher.fish
+fish/functions/__z*.fish
+fish/conf.d/z.fish
+fish/functions/bass.fish
+fish/functions/__bass.py
+fish/functions/nvm.fish
+fish/functions/_nvm_*.fish
+fish/conf.d/nvm.fish
+fish/completions/nvm.fish
+fish/functions/sdk.fish
+fish/functions/__sdkman-noexport-init.sh
+fish/conf.d/sdk.fish
+fish/completions/sdk.fish
+fish/conf.d/dracula.fish
+fish/themes/
