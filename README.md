@@ -72,4 +72,12 @@ cp ghostty/config ~/.config/ghostty/
 
 重開 Ghostty（或按 `cmd+shift+,` 重新載入設定）即可生效。
 
-test
+## 4. Rex
+
+### 套用本 repo 的設定（選用）
+
+```sh
+mkdir -p ~/.config/rex
+cp rex/init.lua ~/.config/rex/
+rex config check && rex config reload
+```
