@@ -2,7 +2,12 @@
 fish/fish_variables
 fish/*.backup
 fish/*.before-fix
+fish/*.bak-*
 fish/config-local.fish
+
+# fish：由工具產生的補全與安裝腳本
+fish/completions/pipx.fish
+fish/install
 
 # fish：由 fisher 依 fish_plugins 安裝的檔案（用 `fisher update` 重裝）
 fish/functions/fisher.fish
